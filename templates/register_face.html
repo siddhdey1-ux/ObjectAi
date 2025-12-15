@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="text-align:center; padding:40px;">
+
+    <h2 style="color:#00bfff;">Face Registration</h2>
+    <p>Fill details and register your face.</p>
+
+    <form id="regForm" method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Enter your name" required
+               style="padding:10px; width:250px; border-radius:5px;"><br><br>
+
+        <input type="number" name="age" placeholder="Enter your age" required
+               style="padding:10px; width:250px; border-radius:5px;"><br><br>
+
+        <!-- CAMERA BOX -->
+        <div id="cameraBox" style="display:none; margin-top:20px;">
+            <video id="camera" width="320" height="240" autoplay style="border:2px solid #00bfff;"></video><br><br>
+            <button type="button" onclick="captureImage()" 
+                style="padding:10px 20px; background:#28a745; color:white; border:none; border-radius:5px;">
+                Capture Face
+            </button><br><br>
+
+            <canvas id="snapshot" width="320" height="240" style="display:none;"></canvas>
+            <input type="hidden" name="image_data" id="image_data">
+        </div>
+
+        <button type="button" onclick="openCamera()" 
+            style="padding:10px 20px; background:#007bff; color:white; border:none; border-radius:5px;">
+            Register Your Face
+        </button>
+
+        <br><br>
+        <button type="submit" id="submitBtn" style="display:none; padding:10px 20px; background:#ff6600; color:white; border:none; border-radius:5px;">
+            Save Registration
+        </button>
+    </form>
+
+</div>
+
+<script>
+function openCamera() {
+    document.getElementById("cameraBox").style.display = "block";
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        document.getElementById("camera").srcObject = stream;
+    })
+    .catch(err => alert("Camera error: " + err));
+}
+
+function captureImage() {
+    let video = document.getElementById("camera");
+    let canvas = document.getElementById("snapshot");
+    let context = canvas.getContext("2d");
+
+    canvas.style.display = "block";
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    let imageData = canvas.toDataURL("image/png");
+    document.getElementById("image_data").value = imageData;
+
+    document.getElementById("submitBtn").style.display = "inline-block";
+}
+</script>
+
+{% endblock %}

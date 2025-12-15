@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Detection | ObjectAI</title>
+</head>
+<body style="font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #0e0e0e, #1c1c1c); color: white; text-align: center;">
+
+    <!-- HEADER -->
+    <div style="background: linear-gradient(90deg, #ff7f00, #ffae42); padding: 25px; border-radius: 0 0 20px 20px; box-shadow: 0 4px 20px rgba(255, 165, 0, 0.4);">
+        <h1 style="margin: 0; font-size: 38px; letter-spacing: 1px;">🚀 Live Object Detection</h1>
+        <p style="margin-top: 10px; font-size: 16px;">Real-time vision powered by <b>ObjectAI</b> using YOLOv8</p>
+    </div>
+
+    <!-- CAMERA FEED -->
+    <div style="margin-top: 40px; display: flex; justify-content: center;">
+        <div style="background: #111; padding: 20px; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 165, 0, 0.3);">
+            <img src="{{ url_for('video') }}" width="650" height="420" style="border: 3px solid orange; border-radius: 12px; display: block;">
+            <p style="margin-top: 15px; font-size: 15px; color: #bbb;">📸 Camera Active — detecting objects in real-time...</p>
+        </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div style="margin-top: 50px;">
+        <a href="/" style="text-decoration: none; background: linear-gradient(90deg, #007bff, #00c6ff); color: white; padding: 12px 28px; border-radius: 8px; font-weight: 600; transition: 0.3s;">
+            ⬅ Back to Home
+        </a>
+        <a href="/image_detector" style="text-decoration: none; background: linear-gradient(90deg, #ff7f00, #ffb347); color: white; padding: 12px 28px; border-radius: 8px; font-weight: 600; margin-left: 20px; transition: 0.3s;">
+            🧠 Try Image Detection
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="margin-top: 60px; padding: 20px; background: #000; color: #ccc; font-size: 14px; border-top: 2px solid orange;">
+        © 2025 ObjectAI — Empowering Vision with Intelligence
+    </div>
+
+</body>
+</html>
+

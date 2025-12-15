@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .contact-container {
+    padding: 60px 40px;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-form {
+    flex: 1;
+    min-width: 320px;
+    background: #111;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #222;
+    color: white;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    background: #222;
+    color: white;
+  }
+
+  .submit-btn {
+    background: #00bfff;
+    padding: 12px 22px;
+    color: black;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .map-box {
+    flex: 1;
+    min-width: 320px;
+  }
+
+  h2 {
+    color: #00bfff;
+    margin-bottom: 20px;
+  }
+</style>
+
+<div class="contact-container">
+
+  <div class="contact-form">
+    <h2>Contact Us</h2>
+
+    <label>Full Name:</label>
+    <input type="text" name="fullName" placeholder="Your full name">
+
+    <label>Email Address:</label>
+    <input type="email" name="email" placeholder="Your email address">
+
+    <label>Your Message:</label>
+    <textarea name="message" rows="6" placeholder="Write your message..."></textarea>
+
+    <button class="submit-btn">Send Message</button>
+  </div>
+
+  <div class="map-box">
+    <iframe
+      width="100%"
+      height="450"
+      style="border-radius:12px;"
+      src="https://maps.google.com/maps?q=Akhanka%20More%20Newtown&output=embed">
+    </iframe>
+  </div>
+
+</div>
+
+{% endblock %}
